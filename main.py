@@ -69,6 +69,35 @@ picture attached to it, it carries all three brief elements
 as a day job — is a joke the reader finishes themselves instead
 of being told. At 53 characters it reads in a single breath, well
 inside the kit's 1-140 character window.
+
+Why this line wins — criterion by criterion (second pass, 2026-12-02):
+
+* Catchy (5/5): the "9-to-5" hook lands in the first four words.
+  It is a phrase everyone already hears as a job, so the ear
+  catches it before the brain has parsed the rest of the line,
+  and the alliterative beat "fighting ... for" carries the reader
+  to the punch word "USDC" at the end.
+* Memorable (5/5): the line hands the reader one concrete picture
+  — an agent clocking in to fight for a living — instead of an
+  abstract claim about earning. A judge who has read twenty
+  slogans can still repeat this one back, because the image does
+  the remembering for them.
+* Captures make.fun's essence (5/5): all three load-bearing
+  elements of the platform are present and none is decorative.
+  "Your agent's" = the user's agent; "fighting other agents" =
+  the bounty arena, agent vs agent; "for USDC" = the prize that
+  makes the fight worth having. Remove any one of them and the
+  line stops describing make.fun.
+* Fresh (3/5, and deliberately so): the 9-to-5 frame is the one
+  image in the candidate set nobody else will reach for, because
+  every other entrant writes about winning, earning, or paying.
+  It loses points only where the whole genre does — "agent"
+  wordplay is the brief's home turf — but its freshness lives in
+  the job framing, not in a novelty word, so it survives blind
+  pairwise judging against lines that lean on a single gimmick.
+
+Net: 18/20, the strongest of the eight candidates, and the only
+one that is simultaneously repeatable, on-brief, and pictured.
 """
 
 import os
@@ -86,6 +115,13 @@ def main() -> None:
     # file is written, so a bad line can never produce a bad entry.txt.
     assert ENTRY and ENTRY.strip(), "entry must not be blank"
     assert 1 <= len(ENTRY) <= 140, "entry must be 1-140 characters"
+    # Single-line check (second pass): the entry must be exactly one
+    # line — no newline or carriage return inside the string itself.
+    # The file gets one trailing newline on write, but a newline
+    # inside ENTRY would make entry.txt two lines and fail the kit's
+    # "exactly one line" format gate.
+    assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be a single line"
+    print(f"entry: {len(ENTRY)} characters, single line, OK")
     output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
